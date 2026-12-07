@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEK_GAME — O'yna, o'rgan va g'olib bo'l!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="loader-logo">BEK_<span>GAME</span></div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+      <p>O'yinlar yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="logo" id="logoBtn">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">BEK_<span>GAME</span></span>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="O'yinlarni qidirish (masalan: 2048, Shaxmat, Ranglar)..." autocomplete="off">
+        <button id="clearSearchBtn" class="clear-search hidden" title="Tozalash">✕</button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="icon-btn" title="Dark / Light rejim">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button id="openLoginBtn" class="btn btn-outline btn-sm">Eski akkauntga kirish</button>
+        <button id="openRegisterBtn" class="btn btn-primary btn-sm">Ro'yxatdan o'tish</button>
+
+        <button id="profileBtn" class="profile-chip hidden" title="Foydalanuvchi profili">
+          <span class="avatar" id="navAvatar">B</span>
+          <div class="profile-chip-info">
+            <span id="navUserName">O'yinchi</span>
+            <small id="navUserScore">0 ball</small>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Age Category Navigation Bar -->
+    <nav class="category-bar">
+      <div class="category-container">
+        <div class="age-filters" id="ageFilters">
+          <button class="filter-pill active" data-age="all">🌟 Barchasi (16)</button>
+          <button class="filter-pill" data-age="3-5">🧸 3–5 yosh</button>
+          <button class="filter-pill" data-age="6-9">🚀 6–9 yosh</button>
+          <button class="filter-pill" data-age="10-15">🧩 10–15 yosh</button>
+          <button class="filter-pill" data-age="16-20">🏆 16–20 yosh</button>
+        </div>
+
+        <div class="sort-control">
+          <label for="sortSelect">Saralash:</label>
+          <select id="sortSelect">
+            <option value="default">Standart (Yosh bo'yicha)</option>
+            <option value="popular">Mashhurligi (Reyting)</option>
+            <option value="name-asc">Nomi (A–Z)</option>
+            <option value="name-desc">Nomi (Z–A)</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="main-content">
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-badge">⚡ YANDEX GAMES & POKI USLUBIDAGI PORTAL</div>
+          <h1 class="hero-brand">BEK_<span>GAME</span></h1>
+          <h2 class="hero-subtitle">O'yna, o'rgan va g'olib bo'l!</h2>
+          <p class="hero-desc">
+            3 yoshdan 20 yoshgacha bo'lgan barcha o'yinchilar uchun 16 ta aqlni charxlovchi, tezkor va interaktiv mini-o'yinlar bir joyda. Natijalaringizni saqlang va rekordlarni yangilang!
+          </p>
+          <div class="hero-cta">
+            <a href="#gamesSection" class="btn btn-primary btn-lg">▶ O'yinlarni boshlash</a>
+            <button id="randomGameBtn" class="btn btn-glass btn-lg">🎲 Tasodifiy o'yin</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>16+</strong>
+              <span>Interaktiv o'yinlar</span>
+            </div>
+            <div class="stat-item">
+              <strong>4 ta</strong>
+              <span>Yosh toifasi</span>
+            </div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Bepul va tezkor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Slider -->
+        <div class="hero-slider-wrapper">
+          <div class="slider-header">
+            <span>🔥 Eng mashhur o'yinlar</span>
+            <div class="slider-controls">
+              <button id="prevSlideBtn" class="slider-arrow" aria-label="Oldingi">‹</button>
+              <button id="nextSlideBtn" class="slider-arrow" aria-label="Keyingi">›</button>
+            </div>
+          </div>
+          <div class="hero-slider" id="heroSlider"></div>
+          <div class="slider-dots" id="sliderDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Catalog Section -->
+    <section id="gamesSection" class="games-section">
+      <div id="catalogContainer"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🔭</div>
+        <h3>Hech qanday o'yin topilmadi</h3>
+        <p>Qidiruv so'zini o'zgartirib ko'ring yoki barcha yosh toifalarini tanlang.</p>
+        <button id="resetFiltersBtn" class="btn btn-primary">Barcha o'yinlarni ko'rsatish</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-text">BEK_<span>GAME</span></span>
+        <p>Aqlni charxlovchi va ko'ngilochar interaktiv o'yinlar platformasi. Barcha qurilmalarda tez va qulay ishlaydi.</p>
+      </div>
+      <div class="footer-info">
+        <p>© 2026 BEK_GAME. Barcha huquqlar himoyalangan.</p>
+        <small>Xavfsizlik eslatmasi: Ushbu demo platformada parollar brauzerda Web Crypto API (PBKDF2) orqali xeshlangan holda saqlanadi. Telegram integratsiyasi uchun server-side (backend) arxitektura talab etiladi.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div id="registerModal" class="modal-backdrop hidden">
+    <div class="modal-card auth-modal">
+      <button class="modal-close" data-close="registerModal">✕</button>
+      <div class="modal-header">
+        <span class="modal-badge">✨ YANGI O'YINCHI</span>
+        <h2>BEK_GAME ga xush kelibsiz!</h2>
+        <p>Natijalar va rekordlaringizni saqlash uchun ro'yxatdan o'ting.</p>
+      </div>
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="regName">Ismingiz</label>
+          <input type="text" id="regName" required placeholder="Masalan: Durbek" minlength="2" maxlength="30">
+        </div>
+        <div class="form-group">
+          <label for="regAge">Yoshingiz (3–99)</label>
+          <input type="number" id="regAge" required min="3" max="99" placeholder="Masalan: 14">
+        </div>
+        <div class="form-group">
+          <label for="regLogin">Login</label>
+          <input type="text" id="regLogin" required placeholder="Masalan: durbek_pro" minlength="3" maxlength="20">
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Yangi parol</label>
+          <input type="password" id="regPassword" required placeholder="Kamida 4 ta belgi" minlength="4">
+        </div>
+        <div id="regError" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Ro'yxatdan o'tish</button>
+      </form>
+      <div class="modal-footer-link">
+        Avval ro'yxatdan o'tganmisiz? <button type="button" id="switchToLoginBtn" class="link-btn">Eski akkauntga kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal-card auth-modal">
+      <button class="modal-close" data-close="loginModal">✕</button>
+      <div class="modal-header">
+        <span class="modal-badge">🔐 XAVFSIZ KIRISH</span>
+        <h2>Eski akkauntga kirish</h2>
+        <p>Avvalgi login va parolingizni kiriting.</p>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginUsername">Avvalgi Login</label>
+          <input type="text" id="loginUsername" required placeholder="Loginingizni kiriting">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Avvalgi Parol</label>
+          <input type="password" id="loginPassword" required placeholder="Parolingizni kiriting">
+        </div>
+        <div id="loginError" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+      </form>
+      <div class="modal-footer-link">
+        Akkauntingiz yo'qmi? <button type="button" id="switchToRegisterBtn" class="link-btn">Ro'yxatdan o'tish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Profile Modal -->
+  <div id="profileModal" class="modal-backdrop hidden">
+    <div class="modal-card profile-modal">
+      <button class="modal-close" data-close="profileModal">✕</button>
+      <div class="profile-top">
+        <div class="profile-avatar-lg" id="profileAvatarLg">B</div>
+        <div>
+          <h2 id="profileFullName">Foydalanuvchi</h2>
+          <p class="profile-meta">@<span id="profileLogin">login</span> • <span id="profileAge">0</span> yosh</p>
+        </div>
+      </div>
+
+      <div class="profile-metrics">
+        <div class="metric-box">
+          <span class="metric-label">O'ynalgan o'yinlar</span>
+          <strong class="metric-value" id="profilePlayedCount">0</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">To'plangan ballar</span>
+          <strong class="metric-value" id="profileTotalScore">0</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Eng yaxshi natija</span>
+          <strong class="metric-value" id="profileBestScore">0</strong>
+        </div>
+      </div>
+
+      <div class="profile-records">
+        <h3>🏆 O'yinlar bo'yicha rekordlar</h3>
+        <div id="profileRecordsList" class="records-list"></div>
+      </div>
+
+      <div class="profile-actions">
+        <button id="logoutBtn" class="btn btn-danger btn-block">🚪 Akkauntdan chiqish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Arena Modal -->
+  <div id="gameModal" class="modal-backdrop hidden">
+    <div class="modal-card game-arena-modal">
+      <div class="arena-header">
+        <div class="arena-title-group">
+          <span class="arena-age-tag" id="arenaAgeTag">6–9 yosh</span>
+          <h2 id="arenaGameTitle">O'yin nomi</h2>
+        </div>
+
+        <div class="arena-hud">
+          <div class="hud-pill">
+            <span>Ball:</span>
+            <strong id="hudScore">0</strong>
+          </div>
+          <div class="hud-pill" id="hudTimerBox">
+            <span>Vaqt:</span>
+            <strong id="hudTimer">00:00</strong>
+          </div>
+          <div class="hud-pill">
+            <span>Rekord:</span>
+            <strong id="hudBest">0</strong>
+          </div>
+        </div>
+
+        <div class="arena-controls">
+          <button id="arenaStartBtn" class="btn btn-primary btn-sm">▶ Boshlash</button>
+          <button id="arenaRestartBtn" class="btn btn-outline btn-sm">↻ Qayta</button>
+          <button class="modal-close arena-close" id="closeGameModalBtn" title="Yopish">✕</button>
+        </div>
+      </div>
+
+      <div class="arena-body" id="arenaBody">
+        <!-- Dynamic Interactive Mini-Game Content Renders Here -->
+      </div>
+    </div>
+  </div>
+</body>
+</html>
